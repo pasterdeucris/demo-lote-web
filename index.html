@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jardín · Laboratorio geoespacial | LAB-DCJ</title>
+<link rel="stylesheet" href="atlas.css?v=8">
+<link rel="stylesheet" href="historia.css?v=7">
+<link rel="stylesheet" href="chat.css?v=6">
+<link rel="stylesheet" href="vistas.css?v=9">
+</head>
+<body>
+<header><div class="bar">
+ <a href="#inicio" class="brand"><svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 11 18 3 34 11 18 19Z M2 18 18 26 34 18 M2 25 18 33 34 25"/></svg> LAB-DCJ</a>
+ <nav><a href="#inicio">Visor</a><a href="#historia">Historia</a><a href="#equipo">Agentes</a><a href="#fuentes">Fuentes</a></nav>
+ <a href="#historia" class="mobile-history">Historia</a>
+ <button id="download"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> GeoJSON</button>
+</div></header>
+<main id="inicio">
+<section class="title">
+ <div><div class="eyebrow">Jardín &nbsp; / &nbsp; Antioquia &nbsp; / &nbsp; Colombia</div>
+ <h1>Distrito Caficultor de Jardín</h1>
+ <p>Cooperativa de Caficultores de Andes</p></div>
+ <div id="stats"></div>
+</section>
+<div id="viewModes" role="group" aria-label="Vista del lote">
+ <button aria-pressed="true" aria-controls="cenital"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM9 4v16M9 11h12"/></svg>Vista cenital</button>
+ <button aria-pressed="false" aria-controls="oblicua"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16 8 6h12l2 10-12 4zM2 16l9-5 11 5M11 11l1-5"/></svg>Vista oblicua</button>
+ <button aria-pressed="false" aria-controls="perspectiva"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Capas 3D</button>
+</div>
+<section id="oblicua" class="view-extra" hidden aria-label="Vista oblicua de Jardín">
+ <div class="ob-toolbar">
+  <div class="ob-targets" role="group" aria-label="Encuadre de la fotografía">
+   <button id="obAll" aria-pressed="true">Vista completa</button>
+   <button id="obLot" aria-pressed="false"><i></i>Lote</button>
+   <button id="obPark" aria-pressed="false"><i></i>Parque principal</button>
+  </div>
+  <div class="ob-zoom">
+   <button id="obOut" aria-label="Alejar vista oblicua">−</button>
+   <output id="obLevel" aria-live="polite">100 %</output>
+   <button id="obIn" aria-label="Acercar vista oblicua">+</button>
+   <a href="pdf-p4-3.png" target="_blank" rel="noopener" aria-label="Abrir captura original en otra pestaña">Original ↗</a>
+  </div>
+ </div>
+ <div id="obPhoto" tabindex="0" aria-label="Fotografía oblicua. Acerca y arrastra o usa las flechas para desplazarte.">
+  <img src="pdf-p4-3.png" alt="Jardín desde Google Earth. El lote marcado en azul aparece abajo a la izquierda y el parque principal en amarillo, arriba a la derecha." width="1148" height="554" draggable="false">
+ </div>
+ <div class="ob-caption"><b>Google Earth · Figura 4</b><p>La captura original corta el borde inferior del lote. Para consultar el límite completo y las medidas, usa la vista cenital.</p></div>
+</section>
+<section id="perspectiva" class="view-extra" hidden aria-label="Capas del lote en perspectiva">
+ <div id="layerStage" role="img" aria-label="Cuatro planos del mismo lugar con el límite v13 en amarillo"><div id="layerStack"></div></div>
+ <div class="layer-controls">
+  <div class="eyebrow">Perspectiva del lote</div>
+  <h3>Separar las capas</h3>
+  <div id="planeList" role="group" aria-label="Mostrar una capa o todas"></div>
+  <label for="planeGap">Separación <output id="gapValue"></output></label>
+  <input id="planeGap" type="range" min="0" max="100" value="76">
+  <label for="planeTilt">Inclinación <output id="tiltValue"></output></label>
+  <input id="planeTilt" type="range" min="20" max="75" value="56">
+  <div class="plane-actions"><button id="planeExtent">Ver entorno</button><button id="planeReset">Restablecer</button></div>
+  <p id="planeNote"></p>
+ </div>
+</section>
+<div class="desk" id="cenital">
+ <section class="viewer">
+  <div class="map" id="map">
+   <svg id="plot" role="img" aria-label="Vista cenital del lote con los cuatro vértices A, B, C y D, norte arriba" preserveAspectRatio="none"></svg>
+   <span class="badge" id="mode"></span>
+   <div class="compass">N<svg width="22" height="26" viewBox="0 0 20 24"><path fill="white" d="M10 1 1 23 10 17Z"/><path fill="#a8c2bc" d="M10 1 19 23 10 17Z"/></svg></div>
+   <div class="zoom"><button id="plus" aria-label="Acercar">+</button><button id="minus" aria-label="Alejar">−</button><button id="fit" aria-label="Centrar el lote" title="Centrar el lote">⌖</button></div>
+   <div class="scale"><span id="scale"></span><div id="rule"></div></div>
+   <span id="credit"></span>
+  </div>
+  <div class="tools"><label><input type="checkbox" id="vertices" checked> Vértices</label><label><input type="checkbox" id="compare"> Comparar límites</label><button id="coords">Coordenadas ↗</button><a class="chrono-link" href="#historia">▶ &nbsp;Reproducir 2016 – 2026</a></div>
+ </section>
+ <aside>
+  <div class="tabs"><button id="layers" aria-pressed="true">Capas</button><button id="process" aria-pressed="false">Simulaciones</button></div>
+  <div id="options"></div>
+  <div id="detail"></div>
+ </aside>
+</div>
+<p class="note"><b>Precisión estimada de 10 a 15 m.</b> <span id="basis"></span> El lindero interno entre matrículas está pendiente de verificación.</p>
+<section class="block" id="historia" aria-labelledby="historyTitle">
+ <div class="era-head">
+  <div><div class="eyebrow">02 &nbsp; / &nbsp; Archivo satelital &nbsp; · &nbsp; 2016–2026</div>
+  <h2 id="historyTitle">Diez años en el lote</h2></div>
+  <div class="era-sources"><span id="esri">Esri · Detalle</span></div>
+  <div class="era-switch"><button id="single" aria-pressed="true">Un año</button><button id="double" aria-pressed="false">Comparar años</button></div>
+ </div>
+ <div class="time-grid">
+  <div class="time-view">
+   <div class="time-controls">
+    <button id="play" class="primary" aria-label="Reproducir historia">▶ Reproducir</button>
+    <button id="back" aria-label="Año anterior" title="Año anterior">‹</button>
+    <output for="year" id="nowYear">2016</output>
+    <input type="range" id="year" min="2016" max="2026" step="1" value="2016" aria-label="Año seleccionado">
+    <button id="forward" aria-label="Año siguiente" title="Año siguiente">›</button>
+    <select id="speed" aria-label="Velocidad de reproducción"><option value="3400">0,5×</option><option value="1700" selected>1×</option><option value="850">2×</option></select>
+    <button id="openMovie" aria-haspopup="dialog">Ver video</button>
+   </div>
+   <div id="timeMap">
+    <svg viewBox="-185 -123 370 246" role="img" aria-label="Imágenes históricas de Jardín con la referencia fija del lote" id="archiveMap"></svg>
+    <div id="stamp"></div><span class="north">▲ N</span>
+    <span class="map-by">© Esri Wayback</span>
+    <div class="time-scale">50 m</div>
+    <div id="wipe" hidden><div class="grip">‹ ›</div></div>
+    <input type="range" aria-label="División entre imágenes" id="split" min="4" max="96" value="50" hidden>
+   </div>
+   <div class="era-options">
+    <label><input id="outline" type="checkbox" checked> Límite v13</label>
+    <label id="leftYear" hidden>Izquierda <select id="baseline" aria-label="Año de referencia"></select></label>
+    <span id="hint">Norte arriba</span>
+    <button id="inspectLot" aria-haspopup="dialog">Ortofoto IGAC ↗</button>
+   </div>
+  </div>
+  <aside id="timeInfo">
+   <div class="eyebrow" id="dateType">Edición de Esri Wayback</div>
+   <div class="dateRow"><strong id="eraYear"></strong><a id="edition" target="_blank" rel="noreferrer"></a></div>
+   <p id="vintage"></p>
+   <p id="episode"></p>
+   <div class="indexBox">
+    <h3>Vegetación por año</h3><p>NDVI mediano · Sentinel-2</p>
+    <div class="indicators"><div>Lote <strong id="lotIndex"></strong></div><div>Centro urbano <strong id="cityIndex"></strong></div></div>
+    <svg viewBox="0 0 300 114" role="img" aria-label="Comparación de vegetación entre el lote y el centro urbano" id="trend"></svg>
+    <p id="urban"></p>
+   </div>
+  </aside>
+ </div>
+ <div id="filmstrip" aria-label="Selecciona una edición del archivo"></div>
+ <p class="note" id="timelineNote"></p>
+ <details id="method"><summary>Cómo leer la serie y consultar sus fuentes</summary>
+ <p>Las tomas corresponden a meses diferentes. La estación, la iluminación y las nubes pueden cambiar el color. Para comparar el vigor de la vegetación, consulta el gráfico anual en vez de guiarte por una sola toma.</p>
+ <p>Las imágenes se sitúan mediante la cuadrícula Web Mercator de <a href="https://livingatlas.arcgis.com/wayback/" target="_blank" rel="noreferrer">Esri World Imagery Wayback</a>. El tamaño aparente del detalle depende del nivel disponible. El área rayada indica falta de imagen. La posición del límite conserva la incertidumbre de 10 a 15 m del visor original.</p>
+ <p>Las <a href="https://www.esri.com/arcgis-blog/products/arcgis-living-atlas/imagery/wayback-with-world-imagery-metadata" target="_blank" rel="noreferrer">fechas de publicación y captura</a> pueden ser distintas. Una variación de nitidez, color o alineación por sí sola no demuestra una obra.</p>
+ <p>Los índices son lecturas aproximadas del gráfico de la diapositiva 16 de <em>Jardín 2016–2026, lectura geoespacial para LAB-DCJ</em>. El análisis de origen usó 100 escenas despejadas de Sentinel-2. Las cifras de superficie clasificada como construida vienen de la diapositiva 6 y abarcan 349 ha alrededor del casco urbano. Los dos indicadores son independientes de las fotografías de Esri.</p>
+ <a href="historia/serie.csv" download>Descargar la serie anual en CSV ↓</a></details>
+</section>
+<section class="block" id="equipo">
+ <div class="eyebrow">03 &nbsp; / &nbsp; Equipo de proyecto</div><h2>Agentes y responsabilidades</h2>
+ <p>Selecciona un agente para ver qué datos usa, qué entrega y quién revisa el resultado. Los cálculos se ejecutan en tu navegador.</p>
+ <div class="agents"><div id="roles"></div><article id="job"></article></div>
+ <details><summary>DeepSeek Harness · evaluación para el proyecto</summary>
+ <p>Recomendación para el piloto. Usar DeepSeek para elegir una consulta y explicar los resultados. El motor local conserva el polígono, calcula las áreas y rechaza las operaciones que no conoce.</p>
+ <p>En la web, el chat consulta las fichas del visor. La versión local permite conectar Qwen con LM Studio. El adaptador experimental de DeepSeek está separado del chat y requiere credenciales para probarlo.</p>
+ <a href="https://deepseek-harness.github.io/deepseek-harness/en/guide/quickstart" target="_blank" rel="noreferrer">Guía oficial de DeepSeek Harness ↗</a></details>
+</section>
+<section class="block" id="fuentes"><div class="eyebrow">04 &nbsp; / &nbsp; Archivo del lote</div><h2>Referencias de ubicación</h2>
+<p>Abre una captura para ver su resolución original. En las dos primeras, el norte apunta hacia abajo. En el visor apunta hacia arriba.</p>
+<div id="gallery"></div>
+<details><summary>Fuentes, encuadre y límites de interpretación</summary>
+<p>Ortofoto urbana del IGAC y capas Copernicus según el visor v13. El archivo JPG de 1.600 × 1.300 píxeles carece de un archivo de georreferenciación adjunto. La fuente cita 10 cm de resolución. El encuadre ajustado equivale a unos 19,5 cm por píxel de pantalla a tamaño de archivo. Las imágenes temáticas son representaciones en color.</p>
+<p>El ajuste estima centro y extensión de cada vista por mínimos cuadrados a partir de las posiciones de los cuatro vértices en v13. Supone norte arriba. El desfase del ajuste no mide la precisión del levantamiento. La escala y las superficies se calculan sobre un plano local tangente a WGS84.</p>
+<p>Ubicación georreferenciada del lote, 21 dic 2026, págs. 1–4. Capturas de Google Earth y Google Maps, Airbus, CNES / Airbus y Maxar. Geoinformática Moderna, secciones 4 y 5. LAB-DCJ, descripción del artefacto, secciones 5 y 6. Las simulaciones son ejercicios de sensibilidad sujetos a revisión técnica.</p>
+</details>
+</section>
+</main>
+<footer id="expordata" aria-label="eXpordata">
+ <div class="company-row">
+  <a class="company-logo" href="https://www.expordata.online/" aria-label="eXpordata · Sitio web" target="_blank" rel="noopener noreferrer">
+   <svg width="36" height="36" viewBox="0 0 210 210" aria-hidden="true">
+    <defs><linearGradient id="ex-gradient" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#5B12E0"/><stop offset="1" stop-color="#F50A8B"/></linearGradient></defs>
+    <g fill="none" stroke="url(#ex-gradient)" stroke-width="7" stroke-linecap="round">
+     <path d="M102 116 C 132 100 152 76 182 46"/><path d="M102 116 C 86 92 68 70 50 52"/><path d="M102 116 C 104 80 100 50 96 24"/><path d="M102 116 C 76 116 52 120 28 128"/><path d="M102 116 C 90 144 76 168 60 188"/><path d="M102 116 C 132 138 150 156 168 176"/>
+    </g>
+    <g fill="#5B12E0"><circle cx="50" cy="52" r="8"/><circle cx="96" cy="24" r="6"/><circle cx="28" cy="128" r="7"/><circle cx="60" cy="188" r="7"/><circle cx="168" cy="176" r="8"/><circle cx="146" cy="82" r="5"/></g>
+    <circle cx="102" cy="116" r="13" fill="url(#ex-gradient)"/><circle cx="182" cy="46" r="11" fill="#F50A8B"/>
+   </svg>
+   <span>eXpor<span class="company-gradient">data</span></span>
+  </a>
+  <div class="company-links">
+   <a href="https://www.linkedin.com/company/expordata-sas/" target="_blank" rel="noopener noreferrer">
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="3" fill="#0a66c2"/><path fill="white" d="M4 9h3.3v11H4zm1.65-5.4a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8M9.6 9h3.2v1.5h.05a3.6 3.6 0 0 1 3.25-1.8c3.5 0 4.1 2.3 4.1 5.3v6h-3.35v-5.3c0-1.3-.02-3-1.85-3-1.85 0-2.05 1.4-2.05 2.9V20H9.6z"/></svg>
+    LinkedIn
+   </a>
+   <a href="https://www.expordata.online/" target="_blank" rel="noopener noreferrer">www.expordata.online <span aria-hidden="true">↗</span></a>
+  </div>
+ </div>
+</footer>
+<dialog id="modal"><div class="dialoghead"><strong id="caption"></strong><button id="close" aria-label="Cerrar">×</button></div><div id="content"></div></dialog>
+<dialog id="movieDialog" aria-labelledby="movieHeading">
+ <div class="dialoghead"><strong id="movieHeading">Esri · Detalle</strong><button id="movieClose" aria-label="Cerrar video">×</button></div>
+ <video id="movie" controls playsinline muted preload="metadata" aria-label="Historia del lote"></video>
+ <div class="movie-foot"><span id="movieStatus" role="status"></span><a id="downloadMovie" download>Descargar MP4 ↓</a></div>
+</dialog>
+<script src="lote.js"></script>
+<script src="atlas.js?v=9"></script>
+<script src="vistas.js?v=9"></script>
+<script src="historia/serie.js"></script>
+<script src="historia/teselas.js"></script>
+<script src="historia.js?v=7.1"></script>
+<script src="chat.js?v=9"></script>
+</body></html>

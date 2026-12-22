@@ -1,0 +1,75 @@
+#viewModes,.ob-toolbar,.ob-zoom,.ob-targets,.ob-caption,.plane-actions{display:flex;align-items:center;gap:8px}
+#viewModes{width:fit-content;max-width:100%;margin:0 0 14px;padding:4px;border-radius:12px;background:#e6ece6;gap:3px;scroll-margin-top:12px}
+#viewModes svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+#viewModes button{padding:10px 17px;white-space:nowrap}
+#viewModes button:hover,.view-extra button:hover{background:var(--tint)}
+#viewModes button[aria-pressed=true],#planeList button[aria-pressed=true]{background:var(--pine);color:white}
+#cenital[hidden],.view-extra[hidden]{display:none}
+.view-extra{border:1px solid var(--rule);background:white;border-radius:16px;overflow:hidden}
+.ob-toolbar,.ob-caption{justify-content:space-between;flex-wrap:wrap;padding:12px 18px}
+.ob-targets button[aria-pressed=true],.ob-zoom button,.plane-actions button{background:var(--tint);color:var(--pine)}
+.ob-targets i{width:11px;height:11px;border-radius:50%;background:#168ce9;border:1px solid #1867ab}
+#obPark i{background:#f5de43;border-color:#b99719}
+.ob-zoom button{width:36px;height:36px;font-size:21px}
+.ob-zoom button:disabled{opacity:.46;cursor:default}
+.ob-zoom output{min-width:56px;text-align:center;font-variant-numeric:tabular-nums}
+.ob-zoom a{margin-left:10px;color:var(--pine);font-size:14px;text-decoration:none;font-weight:600}
+#obPhoto{position:relative;overflow:hidden;aspect-ratio:1148/554;user-select:none;background:#162f2b}
+#obPhoto:focus-visible{outline:3px solid var(--gold);outline-offset:-4px}
+#obPhoto img{position:absolute;width:100%;height:100%;inset:0;transform-origin:0 0;pointer-events:none}
+#obPhoto.enlarged{touch-action:none;cursor:grab}
+#obPhoto.enlarged:active{cursor:grabbing}
+.ob-caption{font-size:13px;padding:15px 18px;gap:6px 20px;justify-content:start}
+#perspectiva{display:grid;grid-template-columns:minmax(0,1fr) 325px}
+#layerStage{position:relative;overflow:hidden;background:radial-gradient(#44796730 1px,transparent 1px) 0 0/14px 14px,#e8efe9;min-height:540px;isolation:isolate}
+#layerStack{position:absolute;left:50%;top:50%;transform-style:preserve-3d;transform:translate(-50%,-50%) rotateX(var(--angle)) rotateZ(-28deg)}
+.layer-plane{position:absolute;inset:0;transform:translateZ(var(--z));background:#e7ebe6;border:1px solid #ffffffc9;border-radius:4px;box-shadow:0 12px 20px #11271f42;overflow:hidden}
+.layer-plane svg{display:block;width:100%;height:100%}
+.plane-tag[hidden],.layer-plane[hidden]{display:none}
+.plane-tag{position:absolute;left:4%;transform:translateY(-50%);z-index:2;display:flex;align-items:center;gap:6px;padding:5px 9px;font-size:12px;font-weight:600;border:1px solid #d3e0d7;border-radius:7px;color:var(--pine);background:#fffffff2;box-shadow:0 2px 7px #0c332012;pointer-events:none}
+.plane-tag::before,#planeList i{content:"";background:var(--color);height:9px;width:9px;border-radius:3px;flex:none}
+.layer-controls{padding:22px;align-self:center}
+.layer-controls h3{font-size:21px;margin:3px 0 12px}
+#planeList{display:grid;gap:3px;margin-bottom:17px}
+#planeList button{justify-content:start;gap:10px;text-align:left;font-size:14px;min-height:36px}
+#planeList small{font-size:12px;opacity:.85;font-weight:400;margin-left:auto}
+.layer-controls label{display:flex;justify-content:space-between;font-size:14px;font-weight:600}
+.layer-controls input{margin:7px 0 12px}
+.plane-actions{flex-wrap:wrap;margin:3px 0 12px}
+.plane-actions button{font-size:13px;padding:8px 10px}
+#planeNote{font-size:13px;min-height:58px}
+@media(max-width:940px){
+ #perspectiva{grid-template-columns:minmax(0,1fr) 268px}
+ .layer-controls{padding:14px}
+ .plane-actions{gap:3px}
+ .plane-actions button{font-size:12px}
+}
+@media(max-width:760px){
+ #perspectiva{display:block}
+ #layerStage{min-height:0;height:clamp(300px,87vw,480px)}
+ #planeList{grid-template-columns:1fr 1fr}
+ #planeList button:first-child{grid-column:span 2;justify-content:center}
+ #planeList button{padding:7px;gap:6px;font-size:13px}
+ #planeList small{display:none}
+ .plane-tag{font-size:10px;padding:4px 6px;left:2%}
+ .layer-controls h3{font-size:18px}
+ .ob-toolbar{padding:8px 10px;justify-content:center}
+ .ob-targets{gap:0}
+ .ob-targets button{padding:9px;font-size:13px;gap:4px}
+ .ob-zoom{gap:5px}
+ .ob-zoom button{height:32px;width:32px}
+ .ob-caption{padding:12px}
+}
+@media(max-width:560px){
+ #viewModes{width:100%}
+ #viewModes button{font-size:12px;padding:9px 4px;flex:auto;gap:4px}
+ #viewModes svg{width:15px;height:15px}
+}
+@media(max-width:395px){
+ #viewModes svg{display:none}
+ .ob-targets button{padding:8px 6px;font-size:12px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #obPhoto:not(.dragging) img{transition:transform .24s ease}
+ .layer-plane{transition:opacity .2s}
+}
