@@ -73,3 +73,14 @@
  #obPhoto:not(.dragging) img{transition:transform .24s ease}
  .layer-plane{transition:opacity .2s}
 }
+
+#obLayers{margin-left:auto}
+#obLayers:hover{background:#1b6256}
+@media(max-width:900px){
+ #obLayers{margin-left:0;order:3}
+ .ob-toolbar{justify-content:center}
+}
+@media(max-width:470px){
+ #viewModes svg{display:none}
+ #viewModes button{white-space:normal;line-height:1.2;min-height:40px}
+}

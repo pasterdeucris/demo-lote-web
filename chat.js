@@ -135,13 +135,13 @@
      if(/coordenada/.test(q))card+='\nWGS84 (longitud, latitud)\n'+base.map((xy,i)=>'ABCD'[i]+' · '+xy.join(', ')).join('\n')
      link='Abrir coordenadas'
      run=()=>$('coords').click()
-   }else if(/oblicu|parque principal|capas (en )?(3d|perspectiva)/.test(q)){
+   }else if(/oblic|parque principal|capas (en )?(3d|perspectiva)|separar (las )?capas/.test(q)){
      topic='vista'
-     const stack=/3d|perspectiva/.test(q)
-     card=stack?'En «Capas 3D» puedes separar la ortofoto, las copas de los árboles, la cobertura y la vegetación. La separación es ilustrativa y no mide elevaciones.':'Pulsa «Abrir vista oblicua» y elige «Lote» o «Parque principal» para acercarte. El lote aparece en azul y el parque en amarillo. La captura recorta el borde inferior del lote. Consulta los cuatro vértices en la vista cenital.'
+     const stack=/3d|perspectiva|capas|cpaas/.test(q)||(!/foto|google earth|parque/.test(q)&&/oblic/.test(q))
+     card=stack?'En «Oblicua con capas» puedes separar la ortofoto, las copas de los árboles, la cobertura y la vegetación. La separación es ilustrativa y no mide elevaciones.':'Pulsa «Abrir foto oblicua» y elige «Lote» o «Parque principal» para acercarte. El lote aparece en azul y el parque en amarillo. La captura recorta el borde inferior del lote. Consulta los cuatro vértices en la vista cenital.'
      source=stack?'Capas del visor v13':'Google Earth · Figura 4'
-     link=stack?'Ver capas 3D':'Abrir vista oblicua'
-     run=()=>{const bar=$('viewModes');bar.querySelector(stack?'[aria-controls="perspectiva"]':'[aria-controls="oblicua"]').click();bar.scrollIntoView()}
+     link=stack?'Abrir oblicua con capas':'Abrir foto oblicua'
+     run=()=>{const bar=$('viewModes');if(stack)$('planeReset').click();bar.querySelector(stack?'[aria-controls="perspectiva"]':'[aria-controls="oblicua"]').click();bar.scrollIntoView()}
    }else if(/compar|desliza|ver dos/.test(q)&&/como|puedo|desliza/.test(q)){
      card='En «Diez años en el lote», selecciona «Comparar años». Elige la edición izquierda en el menú y la derecha en la línea de tiempo. Desliza la barra sobre el mapa y revisa las fechas de captura, porque dos ediciones pueden usar la misma fotografía.'
      source='Esri Wayback'

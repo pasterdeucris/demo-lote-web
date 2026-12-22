@@ -153,8 +153,14 @@
    }
  }
  modes.forEach((b,i)=>b.onclick=()=>show(modeIds[i],true))
+ $('obLayers').onclick=()=>{
+   $('planeReset').click()
+   show('perspectiva',true)
+   bar.scrollIntoView({block:'start'})
+ }
  function route(){
    const id=location.hash.slice(1)
+   if(!id){show('perspectiva',false);return}
    if(modeIds.includes(id)||id==='inicio'){
      show(id==='inicio'?'cenital':id,false)
      if(id==='oblicua'||id==='perspectiva')requestAnimationFrame(()=>bar.scrollIntoView({block:'start'}))

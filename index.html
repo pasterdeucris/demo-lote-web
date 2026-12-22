@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="atlas.css?v=8">
 <link rel="stylesheet" href="historia.css?v=7">
 <link rel="stylesheet" href="chat.css?v=6">
-<link rel="stylesheet" href="vistas.css?v=9">
+<link rel="stylesheet" href="vistas.css?v=10">
 </head>
 <body>
 <header><div class="bar">
@@ -26,9 +26,9 @@
  <div id="stats"></div>
 </section>
 <div id="viewModes" role="group" aria-label="Vista del lote">
- <button aria-pressed="true" aria-controls="cenital"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM9 4v16M9 11h12"/></svg>Vista cenital</button>
- <button aria-pressed="false" aria-controls="oblicua"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16 8 6h12l2 10-12 4zM2 16l9-5 11 5M11 11l1-5"/></svg>Vista oblicua</button>
- <button aria-pressed="false" aria-controls="perspectiva"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Capas 3D</button>
+ <button aria-pressed="false" aria-controls="perspectiva"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Oblicua con capas</button>
+ <button aria-pressed="true" aria-controls="cenital"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM9 4v16M9 11h12"/></svg>Cenital</button>
+ <button aria-pressed="false" aria-controls="oblicua"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16 8 6h12l2 10-12 4zM2 16l9-5 11 5M11 11l1-5"/></svg>Foto oblicua</button>
 </div>
 <section id="oblicua" class="view-extra" hidden aria-label="Vista oblicua de Jardín">
  <div class="ob-toolbar">
@@ -37,6 +37,7 @@
    <button id="obLot" aria-pressed="false"><i></i>Lote</button>
    <button id="obPark" aria-pressed="false"><i></i>Parque principal</button>
   </div>
+  <button id="obLayers" class="primary">Ver oblicua con capas</button>
   <div class="ob-zoom">
    <button id="obOut" aria-label="Alejar vista oblicua">−</button>
    <output id="obLevel" aria-live="polite">100 %</output>
@@ -49,10 +50,10 @@
  </div>
  <div class="ob-caption"><b>Google Earth · Figura 4</b><p>La captura original corta el borde inferior del lote. Para consultar el límite completo y las medidas, usa la vista cenital.</p></div>
 </section>
-<section id="perspectiva" class="view-extra" hidden aria-label="Capas del lote en perspectiva">
+<section id="perspectiva" class="view-extra" hidden aria-label="Vista oblicua con capas del lote">
  <div id="layerStage" role="img" aria-label="Cuatro planos del mismo lugar con el límite v13 en amarillo"><div id="layerStack"></div></div>
  <div class="layer-controls">
-  <div class="eyebrow">Perspectiva del lote</div>
+  <div class="eyebrow">Vista oblicua · 3D</div>
   <h3>Separar las capas</h3>
   <div id="planeList" role="group" aria-label="Mostrar una capa o todas"></div>
   <label for="planeGap">Separación <output id="gapValue"></output></label>
@@ -186,9 +187,9 @@
 </dialog>
 <script src="lote.js"></script>
 <script src="atlas.js?v=9"></script>
-<script src="vistas.js?v=9"></script>
+<script src="vistas.js?v=10"></script>
 <script src="historia/serie.js"></script>
 <script src="historia/teselas.js"></script>
 <script src="historia.js?v=7.1"></script>
-<script src="chat.js?v=9"></script>
+<script src="chat.js?v=10"></script>
 </body></html>
